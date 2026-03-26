@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insae Wellness — Carousel V2</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #111;
+  font-family: 'DM Sans', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  gap: 28px;
+  color: #fff;
+}
+
+.page-title {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  font-size: 12px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 12px;
+}
+
+.carousel-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.slide {
+  width: 540px;
+  height: 540px;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
+/* ============================================
+   SHARED: Blurred pastel background system
+   ============================================ */
+.bg-blur {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 0;
+  filter: blur(80px);
+  transform: scale(1.3);
+}
+
+.slide-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Insae dot chevron motif (bottom-right) */
+.dot-chevron {
+  position: absolute;
+  z-index: 2;
+  bottom: 32px;
+  right: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  opacity: 0.5;
+}
+
+.dot-chevron .dot-row {
+  display: flex;
+  gap: 4px;
+}
+
+.dot-chevron .dot-row span {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Insae wordmark style */
+.insae-wordmark {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: -2px;
+}
+
+/* Bracketed label */
+.bracket-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+}
+
+/* ==================== SLIDE 1 — COVER ==================== */
+.slide-1 .bg-blur {
+  background:
+    radial-gradient(circle at 30% 60%, #7eb8c9 0%, transparent 50%),
+    radial-gradient(circle at 70% 30%, #c9a8d4 0%, transparent 50%),
+    radial-gradient(circle at 50% 80%, #8bc4a8 0%, transparent 40%),
+    radial-gradient(circle at 20% 20%, #e6c99a 0%, transparent 45%),
+    #1a2a30;
+}
+
+.slide-1 .slide-content {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px;
+}
+
+.slide-1 .top-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 36px;
+}
+
+.slide-1 .main-wordmark {
+  font-size: 110px;
+  color: #fff;
+  line-height: 0.85;
+  margin-bottom: 16px;
+}
+
+.slide-1 .bracket-label {
+  color: rgba(255,255,255,0.6);
+  margin-bottom: 48px;
+}
+
+.slide-1 .hook-text {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.7;
+  max-width: 340px;
+  letter-spacing: 0.3px;
+}
+
+.slide-1 .hook-text strong {
+  font-weight: 600;
+  color: rgba(255,255,255,0.9);
+}
+
+/* ==================== SLIDE 2 — THE STAT ==================== */
+.slide-2 .bg-blur {
+  background:
+    radial-gradient(circle at 50% 40%, #d4a0bf 0%, transparent 50%),
+    radial-gradient(circle at 30% 70%, #a8c4d8 0%, transparent 45%),
+    radial-gradient(circle at 80% 60%, #c9b8e6 0%, transparent 40%),
+    radial-gradient(circle at 60% 20%, #e8d4b8 0%, transparent 40%),
+    #1e1a24;
+}
+
+.slide-2 .slide-content {
+  justify-content: center;
+  padding: 64px;
+}
+
+.slide-2 .section-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 32px;
+}
+
+.slide-2 .big-stat {
+  font-family: 'DM Serif Display', serif;
+  font-size: 140px;
+  font-weight: 400;
+  color: #fff;
+  line-height: 0.85;
+  letter-spacing: -6px;
+  margin-bottom: 4px;
+}
+
+.slide-2 .stat-unit {
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 48px;
+}
+
+.slide-2 .stat-body {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(255,255,255,0.6);
+  max-width: 380px;
+}
+
+.slide-2 .stat-body strong {
+  font-weight: 600;
+  color: rgba(255,255,255,0.9);
+}
+
+.slide-2 .page-indicator {
+  position: absolute;
+  bottom: 36px;
+  left: 64px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 3px;
+  font-weight: 400;
+}
+
+/* ==================== SLIDE 3 — BENEFITS ==================== */
+.slide-3 .bg-blur {
+  background:
+    radial-gradient(circle at 40% 50%, #6db89e 0%, transparent 50%),
+    radial-gradient(circle at 70% 30%, #93c4d8 0%, transparent 45%),
+    radial-gradient(circle at 25% 25%, #b8d4a0 0%, transparent 40%),
+    radial-gradient(circle at 80% 75%, #7eaac4 0%, transparent 40%),
+    #14201c;
+}
+
+.slide-3 .slide-content {
+  justify-content: center;
+  padding: 56px 64px;
+}
+
+.slide-3 .section-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 40px;
+}
+
+.slide-3 .benefit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.slide-3 .benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.slide-3 .benefit-item:last-child {
+  border-bottom: none;
+}
+
+.slide-3 .benefit-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 24px;
+  color: rgba(255,255,255,0.25);
+  font-weight: 400;
+  min-width: 30px;
+  line-height: 1.1;
+  padding-top: 1px;
+}
+
+.slide-3 .benefit-text h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: rgba(255,255,255,0.9);
+  letter-spacing: 0.3px;
+  margin-bottom: 4px;
+}
+
+.slide-3 .benefit-text p {
+  font-size: 12px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.55;
+}
+
+.slide-3 .page-indicator {
+  position: absolute;
+  bottom: 36px;
+  left: 64px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 3px;
+  font-weight: 400;
+}
+
+/* ==================== SLIDE 4 — NASAL VS BOCA ==================== */
+.slide-4 .bg-blur {
+  background:
+    radial-gradient(circle at 35% 55%, #c4a0d8 0%, transparent 50%),
+    radial-gradient(circle at 70% 35%, #a8b8d8 0%, transparent 45%),
+    radial-gradient(circle at 55% 80%, #d8b8c4 0%, transparent 40%),
+    radial-gradient(circle at 20% 20%, #b8a0c8 0%, transparent 40%),
+    #1a1824;
+}
+
+.slide-4 .slide-content {
+  justify-content: center;
+  padding: 52px 56px;
+}
+
+.slide-4 .section-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 36px;
+}
+
+.slide-4 .comparison {
+  display: flex;
+  gap: 0;
+}
+
+.slide-4 .comp-col {
+  flex: 1;
+  padding: 0 20px;
+}
+
+.slide-4 .comp-col:first-child {
+  padding-left: 0;
+  border-right: 1px solid rgba(255,255,255,0.08);
+}
+
+.slide-4 .comp-col:last-child {
+  padding-right: 0;
+}
+
+.slide-4 .comp-label {
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px;
+  font-weight: 400;
+  margin-bottom: 24px;
+}
+
+.slide-4 .comp-col:first-child .comp-label {
+  color: rgba(255,255,255,0.85);
+}
+
+.slide-4 .comp-col:last-child .comp-label {
+  color: rgba(255,255,255,0.35);
+}
+
+.slide-4 .comp-item {
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.55);
+  font-weight: 300;
+  line-height: 1.45;
+  padding: 11px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.slide-4 .comp-item:last-child {
+  border-bottom: none;
+}
+
+.slide-4 .comp-icon {
+  font-size: 8px;
+  margin-top: 4px;
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+.slide-4 .source-note {
+  margin-top: 32px;
+  font-size: 10px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.2);
+  font-style: italic;
+  letter-spacing: 0.3px;
+}
+
+.slide-4 .page-indicator {
+  position: absolute;
+  bottom: 36px;
+  left: 56px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.2);
+  letter-spacing: 3px;
+  font-weight: 400;
+}
+
+/* ==================== SLIDE 5 — CTA ==================== */
+.slide-5 .bg-blur {
+  background:
+    radial-gradient(circle at 50% 45%, #d8c896 0%, transparent 40%),
+    radial-gradient(circle at 30% 65%, #c4a880 0%, transparent 45%),
+    radial-gradient(circle at 75% 55%, #a8c4a0 0%, transparent 40%),
+    radial-gradient(circle at 45% 20%, #e6d4b0 0%, transparent 40%),
+    #1c1e18;
+}
+
+.slide-5 .slide-content {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px;
+}
+
+.slide-5 .cta-wordmark {
+  font-size: 80px;
+  color: #fff;
+  line-height: 0.85;
+  margin-bottom: 12px;
+}
+
+.slide-5 .bracket-label {
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 52px;
+  font-size: 11px;
+}
+
+.slide-5 .cta-phrase {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 22px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.8);
+  line-height: 1.5;
+  max-width: 340px;
+  margin-bottom: 12px;
+  letter-spacing: -0.3px;
+}
+
+.slide-5 .cta-phrase strong {
+  font-weight: 600;
+  color: #fff;
+}
+
+.slide-5 .cta-phrase em {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.slide-5 .cta-sub {
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.7;
+  max-width: 300px;
+  margin-bottom: 44px;
+}
+
+.slide-5 .cta-url {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  padding: 14px 32px;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 0;
+}
+
+.slide-5 .handle {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: rgba(255,255,255,0.2);
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+/* ==================== SLIDE LABEL ==================== */
+.slide-label {
+  font-size: 11px;
+  color: #555;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-top: -12px;
+  font-weight: 400;
+}
+
+/* ==================== INSTRUCTIONS ==================== */
+.instructions {
+  max-width: 600px;
+  text-align: center;
+  margin-top: 32px;
+  padding: 28px 36px;
+  border: 1px solid #222;
+  border-radius: 6px;
+}
+
+.instructions h2 {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.instructions p {
+  font-size: 12px;
+  color: #555;
+  line-height: 1.7;
+  font-weight: 300;
+}
+</style>
+</head>
+<body>
+
+<div class="page-title">Insae Wellness — Carousel v2</div>
+
+<!-- SLIDE 1: COVER -->
+<div class="slide slide-1">
+  <div class="bg-blur"></div>
+  <div class="slide-content">
+    <div class="top-label">Respiración 101</div>
+    <div class="insae-wordmark main-wordmark">insae</div>
+    <div class="bracket-label">[ &nbsp; respira &nbsp; ]</div>
+    <div class="hook-text">
+      <strong>5 razones</strong> por las que respirar por la nariz puede transformar tu descanso, rendimiento y salud.
+    </div>
+  </div>
+  <div class="dot-chevron" style="color: rgba(255,255,255,0.35);">
+    <div class="dot-row"><span></span><span></span></div>
+    <div class="dot-row"><span></span><span></span><span></span></div>
+    <div class="dot-row"><span></span><span></span><span></span><span></span></div>
+  </div>
+</div>
+<div class="slide-label">Slide 1 — Cover</div>
+
+<!-- SLIDE 2: THE STAT -->
+<div class="slide slide-2">
+  <div class="bg-blur"></div>
+  <div class="slide-content">
+    <div class="section-label">El problema</div>
+    <div class="big-stat">61%</div>
+    <div class="stat-unit">de los adultos</div>
+    <div class="stat-body">
+      Respiran por la <strong>boca mientras duermen</strong> — activando el sistema nervioso simpático, secando la garganta y reduciendo la calidad del descanso.
+    </div>
+  </div>
+  <div class="page-indicator">02 — 05</div>
+  <div class="dot-chevron" style="color: rgba(255,255,255,0.2);">
+    <div class="dot-row"><span></span><span></span></div>
+    <div class="dot-row"><span></span><span></span><span></span></div>
+    <div class="dot-row"><span></span><span></span><span></span><span></span></div>
+  </div>
+</div>
+<div class="slide-label">Slide 2 — Stat</div>
+
+<!-- SLIDE 3: BENEFITS -->
+<div class="slide slide-3">
+  <div class="bg-blur"></div>
+  <div class="slide-content">
+    <div class="section-label">Los beneficios</div>
+    <div class="benefit-list">
+      <div class="benefit-item">
+        <div class="benefit-num">01</div>
+        <div class="benefit-text">
+          <h3>Sueño más profundo</h3>
+          <p>Activa el parasimpático. Más tiempo en REM y deep sleep.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-num">02</div>
+        <div class="benefit-text">
+          <h3>+20% oxigenación</h3>
+          <p>El óxido nítrico nasal mejora la absorción de O₂ en los pulmones.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-num">03</div>
+        <div class="benefit-text">
+          <h3>Menos ronquidos</h3>
+          <p>Reduce vibraciones en el paladar blando de forma natural.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-num">04</div>
+        <div class="benefit-text">
+          <h3>Mayor rendimiento</h3>
+          <p>Atletas de élite entrenan nasal para eficiencia respiratoria.</p>
+        </div>
+      </div>
+      <div class="benefit-item">
+        <div class="benefit-num">05</div>
+        <div class="benefit-text">
+          <h3>Salud bucal</h3>
+          <p>Evita boca seca, mal aliento y deterioro del esmalte dental.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-indicator">03 — 05</div>
+  <div class="dot-chevron" style="color: rgba(255,255,255,0.2);">
+    <div class="dot-row"><span></span><span></span></div>
+    <div class="dot-row"><span></span><span></span><span></span></div>
+    <div class="dot-row"><span></span><span></span><span></span><span></span></div>
+  </div>
+</div>
+<div class="slide-label">Slide 3 — Benefits</div>
+
+<!-- SLIDE 4: COMPARISON -->
+<div class="slide slide-4">
+  <div class="bg-blur"></div>
+  <div class="slide-content">
+    <div class="section-label">La ciencia</div>
+    <div class="comparison">
+      <div class="comp-col">
+        <div class="comp-label">Nariz</div>
+        <div class="comp-item">
+          <span class="comp-icon">◆</span>
+          <span>Filtra partículas y patógenos</span>
+        </div>
+        <div class="comp-item">
+          <span class="comp-icon">◆</span>
+          <span>Produce óxido nítrico — vasodilatador natural</span>
+        </div>
+        <div class="comp-item">
+          <span class="comp-icon">◆</span>
+          <span>Humidifica y calienta el aire</span>
+        </div>
+        <div class="comp-item">
+          <span class="comp-icon">◆</span>
+          <span>Activa rest & digest (parasimpático)</span>
+        </div>
+      </div>
+      <div class="comp-col">
+        <div class="comp-label">Boca</div>
+        <div class="comp-item">
+          <span class="comp-icon">✕</span>
+          <span>Sin filtración — bacterias directo a pulmones</span>
+        </div>
+        <div class="comp-item">
+          <span class="comp-icon">✕</span>
+          <span>Cero producción de óxido nítrico</span>
+        </div>
+        <div class="comp-item">
+          <span class="comp-icon">✕</span>
+          <span>Aire frío y seco irrita vías respiratorias</span>
+        </div>
+        <div class="comp-item">
+          <span class="comp-icon">✕</span>
+          <span>Activa fight or flight (simpático)</span>
+        </div>
+      </div>
+    </div>
+    <div class="source-note">
+      Fuente: James Nestor, "Breath" — Patrick McKeown, "The Oxygen Advantage"
+    </div>
+  </div>
+  <div class="page-indicator">04 — 05</div>
+  <div class="dot-chevron" style="color: rgba(255,255,255,0.15);">
+    <div class="dot-row"><span></span><span></span></div>
+    <div class="dot-row"><span></span><span></span><span></span></div>
+    <div class="dot-row"><span></span><span></span><span></span><span></span></div>
+  </div>
+</div>
+<div class="slide-label">Slide 4 — Science</div>
+
+<!-- SLIDE 5: CTA -->
+<div class="slide slide-5">
+  <div class="bg-blur"></div>
+  <div class="slide-content">
+    <div class="cta-wordmark insae-wordmark">insae</div>
+    <div class="bracket-label">[ &nbsp; wellness &nbsp; ]</div>
+    <div class="cta-phrase">
+      Recupera tu <em>ritmo.</em><br>Una noche a la vez.
+    </div>
+    <div class="cta-sub">
+      Nose strips + mouth tape diseñados para un descanso profundo y natural.
+    </div>
+    <div class="cta-url">insaewellness.com</div>
+  </div>
+  <div class="handle">@insaewellness</div>
+  <div class="dot-chevron" style="color: rgba(255,255,255,0.25);">
+    <div class="dot-row"><span></span><span></span></div>
+    <div class="dot-row"><span></span><span></span><span></span></div>
+    <div class="dot-row"><span></span><span></span><span></span><span></span></div>
+  </div>
+</div>
+<div class="slide-label">Slide 5 — CTA</div>
+
+<div class="instructions">
+  <h2>Cómo exportar</h2>
+  <p>Cada slide es 540×540px (escala 2x a 1080×1080 para Instagram). Screenshot cada slide individualmente, o usa una extensión como GoFullPage / Fireshot para capturar cada cuadro como PNG.</p>
+</div>
+
+</body>
+</html>
